@@ -1,0 +1,96 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://sufw5yqtrrkv"]
+
+[ext_resource type="Script" uid="uid://cw3k5famlpkae" path="res://Resources/InstructionData.gd" id="1_v17gr"]
+[ext_resource type="Script" uid="uid://c5lpm6e6kmm5" path="res://Resources/ConveyorData.gd" id="2_sspy6"]
+[ext_resource type="Script" uid="uid://dnjqqxg432kq" path="res://Resources/HeapData.gd" id="3_xvtyw"]
+[ext_resource type="Script" uid="uid://da8wsyfek0odv" path="res://Resources/LevelData.gd" id="4_3h7ni"]
+
+[sub_resource type="Resource" id="Resource_v17gr"]
+script = ExtResource("1_v17gr")
+op = 3
+label = "strncpy(name, data, 5)"
+arg_name = "name"
+arg_size = 5
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="Resource_sspy6"]
+script = ExtResource("1_v17gr")
+op = 0
+label = "ALLOC name[4]"
+arg_name = "name"
+arg_size = 4
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="Resource_xvtyw"]
+script = ExtResource("1_v17gr")
+op = 3
+label = "strncpy(name, data, 4)"
+arg_name = "name"
+arg_size = 4
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="conv_data"]
+script = ExtResource("2_sspy6")
+stack_size = 8
+
+[sub_resource type="Resource" id="heap_data"]
+script = ExtResource("3_xvtyw")
+
+[sub_resource type="Resource" id="Resource_32w47"]
+script = ExtResource("1_v17gr")
+op = 0
+label = "session = malloc(4)"
+target = "heap"
+arg_name = "session"
+arg_size = 4
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="Resource_etkky"]
+script = ExtResource("1_v17gr")
+op = 7
+label = "free(session)"
+target = "heap"
+arg_name = "session"
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="Resource_lmvji"]
+script = ExtResource("1_v17gr")
+op = 1
+label = "session = \"USER\""
+target = "heap"
+arg_name = "session"
+arg_size = 4
+arg_values = Array[String](["U", "S", "E", "R"])
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="Resource_3h7ni"]
+script = ExtResource("1_v17gr")
+op = 2
+label = "strcpy(name, data)"
+arg_name = "name"
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="Resource_r5k45"]
+script = ExtResource("1_v17gr")
+op = 8
+label = "return()"
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[resource]
+script = ExtResource("4_3h7ni")
+conveyor_data = SubResource("conv_data")
+heap_data = SubResource("heap_data")
+initial_queue = Array[ExtResource("1_v17gr")]([SubResource("Resource_32w47"), SubResource("Resource_etkky"), SubResource("Resource_lmvji"), SubResource("Resource_3h7ni"), SubResource("Resource_r5k45")])
+bank_templates = Array[ExtResource("1_v17gr")]([SubResource("Resource_v17gr"), SubResource("Resource_sspy6"), SubResource("Resource_xvtyw")])
+input_data = Array[String](["A", "D", "M", "I", "N"])
+target_stack = Array[String](["A", "D", "M", "I", "RET_ADDR"])
+target_heap = Dictionary[String, String]({
+"session": "USER"
+})
+target_freed = Array[String](["session"])
+win_message = "Attack stopped! strncpy copied only 4 bytes, so the N never left the queue and RET_ADDR stayed safe, and free now comes after the last use of session. Two different bugs, two root-cause fixes: bound every copy, and free last. You didn't block ADMIN: you fixed the code so no payload works. Chapter 2 complete!"
+title = "Heap Capstone"
+tutorial_text = "Back on defense. This login handler keeps the user's name on the stack and a session on the heap.
+The input is your payload from the last level: A,D,M,I,N.
+Something is missing, and more than one thing is wrong. Find them all."
+takeaway = "TEMP"

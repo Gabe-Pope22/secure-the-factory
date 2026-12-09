@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c3hobk4ajip3a"]
+
+[ext_resource type="Script" uid="uid://bhqbijq5yapc6" path="res://Scripts/PointerManifest.gd" id="1_ptr_man_scr"]
+[ext_resource type="PackedScene" uid="uid://dxe7x8r1c63aa" path="res://Scenes/PointerManifest/PointerEntry.tscn" id="2_ptr_entry_scn"]
+
+[node name="PointerManifest" type="Node2D" unique_id=956197709]
+script = ExtResource("1_ptr_man_scr")
+entry_scene = ExtResource("2_ptr_entry_scn")
+
+[node name="Background" type="ColorRect" parent="." unique_id=821094329]
+offset_right = 220.0
+offset_bottom = 100.0
+color = Color(0.15, 0.15, 0.2, 0.9)
+
+[node name="Header" type="Label" parent="." unique_id=1157070687]
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 215.0
+offset_bottom = 30.0
+text = "── POINTER MANIFEST ──"
+horizontal_alignment = 1

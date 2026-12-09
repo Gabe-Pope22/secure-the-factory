@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://baydiennmb4ss"]
+
+[ext_resource type="Script" uid="uid://cw3k5famlpkae" path="res://Resources/InstructionData.gd" id="1_tr8lv"]
+[ext_resource type="Script" uid="uid://da8wsyfek0odv" path="res://Resources/LevelData.gd" id="2_d4yrs"]
+[ext_resource type="Script" uid="uid://c5lpm6e6kmm5" path="res://Resources/ConveyorData.gd" id="2_ygndw"]
+[ext_resource type="Script" uid="uid://dnjqqxg432kq" path="res://Resources/HeapData.gd" id="3_gaktg"]
+
+[sub_resource type="Resource" id="conv_data"]
+script = ExtResource("2_ygndw")
+stack_size = 8
+
+[sub_resource type="Resource" id="heap_data"]
+script = ExtResource("3_gaktg")
+
+[sub_resource type="Resource" id="q_alloc_stack"]
+script = ExtResource("1_tr8lv")
+op = 0
+label = "obj = malloc(4)"
+target = "heap"
+arg_name = "obj"
+arg_size = 4
+
+[sub_resource type="Resource" id="q_strcpy"]
+script = ExtResource("1_tr8lv")
+op = 7
+label = "free(obj)"
+target = "heap"
+arg_name = "obj"
+
+[sub_resource type="Resource" id="Resource_3kvo4"]
+script = ExtResource("1_tr8lv")
+op = 4
+label = "gets(obj)"
+target = "heap"
+arg_name = "obj"
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[resource]
+script = ExtResource("2_d4yrs")
+conveyor_data = SubResource("conv_data")
+heap_data = SubResource("heap_data")
+initial_queue = Array[ExtResource("1_tr8lv")]([SubResource("q_alloc_stack"), SubResource("q_strcpy"), SubResource("Resource_3kvo4")])
+target_stack = Array[String](["A", "B", "C", "D", "RET_ADDR"])
+payload_palette = Array[String](["A", "B", "0x1023", "pwn"])
+attack_goal = 2
+hijack_target = "evil()"
+win_message = "Use-after-free! The block was freed, but the dangling pointer still wrote your data into it."
+payload_editor = 3

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dxe7x8r1c63aa"]
+
+[ext_resource type="Script" uid="uid://g2ogxbxemuuq" path="res://Scripts/PointerEntry.gd" id="1_ptr_entry"]
+
+[node name="PointerEntry" type="Node2D" unique_id=1653906324]
+script = ExtResource("1_ptr_entry")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=741208342]
+offset_right = 200.0
+offset_bottom = 30.0
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1726798518]
+offset_right = 200.0
+offset_bottom = 30.0
+text = "ptr -> 0 [VALID]"
+horizontal_alignment = 1
+vertical_alignment = 1

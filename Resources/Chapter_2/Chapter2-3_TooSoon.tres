@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://rpc4afd8v7c7"]
+
+[ext_resource type="Script" uid="uid://cw3k5famlpkae" path="res://Resources/InstructionData.gd" id="1_etkky"]
+[ext_resource type="Script" uid="uid://c5lpm6e6kmm5" path="res://Resources/ConveyorData.gd" id="2_dj3ju"]
+[ext_resource type="Script" uid="uid://dnjqqxg432kq" path="res://Resources/HeapData.gd" id="3_jlsn4"]
+[ext_resource type="Script" uid="uid://da8wsyfek0odv" path="res://Resources/LevelData.gd" id="4_iew0u"]
+
+[sub_resource type="Resource" id="conv_data"]
+script = ExtResource("2_dj3ju")
+stack_size = 8
+
+[sub_resource type="Resource" id="heap_data"]
+script = ExtResource("3_jlsn4")
+
+[sub_resource type="Resource" id="Resource_32w47"]
+script = ExtResource("1_etkky")
+op = 0
+label = "buf = malloc(4)"
+target = "heap"
+arg_name = "buf"
+arg_size = 4
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="Resource_etkky"]
+script = ExtResource("1_etkky")
+op = 7
+label = "free(buf)"
+target = "heap"
+arg_name = "buf"
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="Resource_lmvji"]
+script = ExtResource("1_etkky")
+op = 1
+label = "buf = \"Hi!!\""
+target = "heap"
+arg_name = "buf"
+arg_values = Array[String](["H", "i", "!", "!"])
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[resource]
+script = ExtResource("4_iew0u")
+conveyor_data = SubResource("conv_data")
+heap_data = SubResource("heap_data")
+initial_queue = Array[ExtResource("1_etkky")]([SubResource("Resource_32w47"), SubResource("Resource_etkky"), SubResource("Resource_lmvji")])
+target_heap = Dictionary[String, String]({
+"buf": "Hi!!"
+})
+target_freed = Array[String](["buf"])
+win_message = "Free it last! free gives the block back, but buf still holds the old address, so writing through it afterwards is a use-after-free. The program ran fine, and that's exactly what makes this bug dangerous: nothing crashes. And that freed block can be handed to someone else. If they got it before your write... whose data would you be writing into?"
+title = "Too Soon"
+tutorial_text = "free hands a block back to the heap.
+Run this and watch the block, and buf in the pointer manifest.
+It runs without crashing. Is it correct?"
+takeaway = "TEMP"

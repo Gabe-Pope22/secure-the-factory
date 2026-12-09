@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bw8q6ng5154q2"]
+
+[ext_resource type="Script" uid="uid://dgtpvuyn6ved" path="res://Scripts/conveyor_belt.gd" id="1_mugn5"]
+[ext_resource type="PackedScene" uid="uid://dix1op2m1xbem" path="res://Scenes/ConveyorBeltNodes/MemoryBlock.tscn" id="2_if20b"]
+
+[node name="ConveyorBelt" type="Node2D" unique_id=435126261]
+script = ExtResource("1_mugn5")
+conveyor_block = ExtResource("2_if20b")

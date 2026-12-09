@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://cq0lbhohd4na3"]
+
+[ext_resource type="Script" uid="uid://cw3k5famlpkae" path="res://Resources/InstructionData.gd" id="1_fuiv1"]
+[ext_resource type="Script" uid="uid://c5lpm6e6kmm5" path="res://Resources/ConveyorData.gd" id="2_2jcpw"]
+[ext_resource type="Script" uid="uid://dnjqqxg432kq" path="res://Resources/HeapData.gd" id="3_n20bf"]
+[ext_resource type="Script" uid="uid://da8wsyfek0odv" path="res://Resources/LevelData.gd" id="4_x6lva"]
+
+[sub_resource type="Resource" id="Resource_fuiv1"]
+script = ExtResource("1_fuiv1")
+op = 5
+label = "fgets(buf, 6, stdin)"
+target = "heap"
+arg_name = "buf"
+arg_size = 6
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="Resource_2jcpw"]
+script = ExtResource("1_fuiv1")
+op = 5
+label = "fgets(buf, 4, stdin)"
+target = "heap"
+arg_name = "buf"
+arg_size = 4
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="conv_data"]
+script = ExtResource("2_2jcpw")
+stack_size = 8
+
+[sub_resource type="Resource" id="heap_data"]
+script = ExtResource("3_n20bf")
+
+[sub_resource type="Resource" id="Resource_32w47"]
+script = ExtResource("1_fuiv1")
+op = 0
+label = "buf = malloc(4)"
+target = "heap"
+arg_name = "buf"
+arg_size = 4
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="Resource_lmvji"]
+script = ExtResource("1_fuiv1")
+op = 4
+label = "gets(buf)"
+target = "heap"
+arg_name = "buf"
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[resource]
+script = ExtResource("4_x6lva")
+conveyor_data = SubResource("conv_data")
+heap_data = SubResource("heap_data")
+initial_queue = Array[ExtResource("1_fuiv1")]([SubResource("Resource_32w47"), SubResource("Resource_lmvji")])
+bank_templates = Array[ExtResource("1_fuiv1")]([SubResource("Resource_fuiv1"), SubResource("Resource_2jcpw")])
+input_data = Array[String](["C", "O", "D", "E", "R", "S", "!", "!"])
+target_heap = Dictionary[String, String]({
+"buf": "CODE"
+})
+win_message = "Safe! fgets(buf, 4, stdin) stops after 4 characters, so \"RS!!\" never leaves the queue. Bounds checking isn't only for the stack: a heap block has no return address next to it, but an overflow still tramples whatever sits beside it. gets can't be told how much room there is, which is why it was dropped from the C standard. (Notice fgets quietly cut the input short. That's safe, but is it what you wanted?)"
+title = "Heap Overflow"
+tutorial_text = "Same bug, new place: this box is in the heap, and gets keeps reading until the input runs out.
+buf holds 4. The input is 8.
+Run it, then pick a safer card from the bank."
+takeaway = "TEMP"

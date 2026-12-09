@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://c10nd66t0cem0"]
+
+[ext_resource type="Script" uid="uid://c4aeppt4jpsts" path="res://Scripts/MainMenu.gd" id="1_a2ivp"]
+
+[node name="MainMenu" type="Control" unique_id=15369010]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_a2ivp")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1321681005]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.23031491, 0.23031494, 0.23031494, 1)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=389779256]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Buttons" type="VBoxContainer" parent="Center" unique_id=1103379577]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/Buttons" unique_id=1992626864]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Secure The Factory"
+
+[node name="StartButton" type="Button" parent="Center/Buttons" unique_id=1691460878]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+text = "Start"
+
+[node name="LevelSelect" type="Button" parent="Center/Buttons" unique_id=629400096]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+text = "Level Select"
+
+[node name="Quit" type="Button" parent="Center/Buttons" unique_id=1523839194]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+text = "Quit to Desktop"

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://chdgp5ox2fc61"]
+
+[ext_resource type="Script" uid="uid://dh7vdj7t71e4d" path="res://Scripts/InstructionQueue.gd" id="1_yqph2"]
+[ext_resource type="PackedScene" path="res://Scenes/InstructionNodes/InstructionNode.tscn" id="2_deyc2"]
+
+[node name="InstructionQueue" type="Node2D" unique_id=2073764250]
+script = ExtResource("1_yqph2")
+instruction_node_scene = ExtResource("2_deyc2")

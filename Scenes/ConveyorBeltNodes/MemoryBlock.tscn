@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dix1op2m1xbem"]
+
+[ext_resource type="Script" uid="uid://hqemlfsakuv6" path="res://Scripts/memory_block.gd" id="1_h34qr"]
+
+[node name="MemoryBlock" type="Node2D" unique_id=949630459]
+script = ExtResource("1_h34qr")
+
+[node name="Belt_Slot" type="ColorRect" parent="." unique_id=1894048029]
+unique_name_in_owner = true
+offset_right = 86.0
+offset_bottom = 64.0
+color = Color(0.6052743, 0.6052743, 0.6052743, 1)
+
+[node name="Block_Item" type="ColorRect" parent="." unique_id=795179857]
+offset_left = 11.0
+offset_top = 5.0
+offset_right = 75.0
+offset_bottom = 59.0
+color = Color(0, 1, 0, 1)
+
+[node name="Label" type="Label" parent="Block_Item" unique_id=1626173072]
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 54.0
+text = "---"
+horizontal_alignment = 1
+vertical_alignment = 1

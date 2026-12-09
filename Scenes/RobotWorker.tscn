@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bot_work_123"]
+
+[ext_resource type="Script" path="res://Scripts/RobotWorker.gd" id="1_bot_scr"]
+
+[node name="RobotWorker" type="Node2D"]
+script = ExtResource("1_bot_scr")
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+color = Color(1, 0.5, 0, 1)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20)

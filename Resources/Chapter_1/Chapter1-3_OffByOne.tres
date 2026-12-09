@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://clais5825f4p7"]
+
+[ext_resource type="Script" uid="uid://cw3k5famlpkae" path="res://Resources/InstructionData.gd" id="1_rw8yh"]
+[ext_resource type="Script" uid="uid://c5lpm6e6kmm5" path="res://Resources/ConveyorData.gd" id="2_ceoj4"]
+[ext_resource type="Script" uid="uid://dnjqqxg432kq" path="res://Resources/HeapData.gd" id="3_rwcha"]
+[ext_resource type="Script" uid="uid://da8wsyfek0odv" path="res://Resources/LevelData.gd" id="4_pvkeb"]
+
+[sub_resource type="Resource" id="Resource_rw8yh"]
+script = ExtResource("1_rw8yh")
+op = 3
+label = "strncpy(input, data, 5)"
+arg_name = "input"
+arg_size = 5
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="Resource_hrwoa"]
+script = ExtResource("1_rw8yh")
+op = 3
+label = "strncpy(input, data, 4)"
+arg_name = "input"
+arg_size = 4
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="Resource_4nmey"]
+script = ExtResource("1_rw8yh")
+op = 3
+label = "strncpy(input, data, 8)"
+arg_name = "input"
+arg_size = 8
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="conv_data"]
+script = ExtResource("2_ceoj4")
+stack_size = 8
+
+[sub_resource type="Resource" id="heap_data"]
+script = ExtResource("3_rwcha")
+
+[sub_resource type="Resource" id="Resource_1wmaj"]
+script = ExtResource("1_rw8yh")
+op = 0
+label = "ALLOC input[4]"
+arg_name = "input"
+arg_size = 4
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="q_alloc_stack"]
+script = ExtResource("1_rw8yh")
+op = 2
+label = "strcpy(input, data)"
+arg_name = "input"
+
+[sub_resource type="Resource" id="Resource_ls66g"]
+script = ExtResource("1_rw8yh")
+op = 8
+label = "return()"
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[resource]
+script = ExtResource("4_pvkeb")
+conveyor_data = SubResource("conv_data")
+heap_data = SubResource("heap_data")
+initial_queue = Array[ExtResource("1_rw8yh")]([SubResource("Resource_1wmaj"), SubResource("q_alloc_stack"), SubResource("Resource_ls66g")])
+bank_templates = Array[ExtResource("1_rw8yh")]([SubResource("Resource_rw8yh"), SubResource("Resource_hrwoa"), SubResource("Resource_4nmey")])
+input_data = Array[String](["C", "O", "D", "E", "R", "S", "!", "!"])
+target_stack = Array[String](["C", "O", "D", "E", "RET_ADDR"])
+win_message = "Exactly 4! strncpy(input, data, 5) would have copied just one letter too many, and that one letter lands right on RET_ADDR. That's an off-by-one error: a limit that's almost right is still an overflow. And that one letter decides where the program returns to... what if someone chose it on purpose?"
+title = "Off By One"
+tutorial_text = "A different function with the same bug: input[4] gets all 8 characters of CODERS!!.
+You know the fix now: bound the copy.
+But the limit has to be right. Pick carefully."
+takeaway = ""

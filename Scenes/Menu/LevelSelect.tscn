@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://0xnsbkwcuic6"]
+
+[ext_resource type="Script" uid="uid://dkrypu26dj0ai" path="res://Scenes/Menu/LevelSelect.gd" id="1_euj36"]
+
+[node name="LevelSelect" type="Control" unique_id=217860802]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_euj36")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1699385205]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.23137255, 0.23137255, 0.23137255, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=315440928]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="Layout" type="VBoxContainer" parent="Margin" unique_id=658776158]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Header" type="Label" parent="Margin/Layout" unique_id=1775908977]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Level Select"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/Layout" unique_id=1161499234]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Margin" type="MarginContainer" parent="Margin/Layout/Scroll" unique_id=859604835]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="ChapterList" type="VBoxContainer" parent="Margin/Layout/Scroll/Margin" unique_id=673585865]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="BackButton" type="Button" parent="Margin/Layout" unique_id=1521712698]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Back to Menu"

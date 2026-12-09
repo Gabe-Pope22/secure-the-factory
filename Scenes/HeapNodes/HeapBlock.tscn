@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b2w0ak4sc0mny"]
+
+[node name="HeapBlock" type="Node2D" unique_id=132899330]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=401646501]
+offset_right = 120.0
+offset_bottom = 50.0
+color = Color(0.15, 0.15, 0.4, 1)
+
+[node name="Label" type="Label" parent="."]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 116.0
+offset_bottom = 46.0
+text = "---"
+horizontal_alignment = 1
+vertical_alignment = 1

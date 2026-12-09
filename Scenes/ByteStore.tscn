@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ds6vuq77lg78p"]
+
+[ext_resource type="Script" uid="uid://dn4tv02i2wdk5" path="res://Scripts/ByteStore.gd" id="1_eng66"]
+
+[node name="ByteStore" type="Node2D" unique_id=170846104]
+script = ExtResource("1_eng66")

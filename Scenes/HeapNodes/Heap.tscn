@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c0uucfwdola72"]
+
+[ext_resource type="Script" uid="uid://fa2kdt2rvtua" path="res://Scenes/HeapNodes/heap.gd" id="1_5qmgq"]
+[ext_resource type="PackedScene" uid="uid://b2w0ak4sc0mny" path="res://Scenes/HeapNodes/HeapBlock.tscn" id="2_hpblk"]
+
+[node name="Heap" type="Node2D" unique_id=1852889400]
+script = ExtResource("1_5qmgq")
+heap_block = ExtResource("2_hpblk")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1675494616]
+offset_right = 400.0
+offset_bottom = 250.0
+color = Color(0.8352941, 0.6901961, 0.4862745, 1)
+
+[node name="HeapLabel" type="Label" parent="."]
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 395.0
+offset_bottom = 25.0
+text = "── HEAP (Storage) ──"
+horizontal_alignment = 1

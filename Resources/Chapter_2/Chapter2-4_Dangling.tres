@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://cicelbt8dn8tw"]
+
+[ext_resource type="Script" uid="uid://cw3k5famlpkae" path="res://Resources/InstructionData.gd" id="1_f42rf"]
+[ext_resource type="Script" uid="uid://c5lpm6e6kmm5" path="res://Resources/ConveyorData.gd" id="2_58god"]
+[ext_resource type="Script" uid="uid://dnjqqxg432kq" path="res://Resources/HeapData.gd" id="3_my7kl"]
+[ext_resource type="Script" uid="uid://da8wsyfek0odv" path="res://Resources/LevelData.gd" id="4_fnmr0"]
+
+[sub_resource type="Resource" id="conv_data"]
+script = ExtResource("2_58god")
+stack_size = 8
+
+[sub_resource type="Resource" id="heap_data"]
+script = ExtResource("3_my7kl")
+
+[sub_resource type="Resource" id="Resource_1wmaj"]
+script = ExtResource("1_f42rf")
+op = 0
+label = "session = malloc(4)"
+target = "heap"
+arg_name = "session"
+arg_size = 4
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="q_alloc_stack"]
+script = ExtResource("1_f42rf")
+op = 7
+label = "free(session)"
+target = "heap"
+arg_name = "session"
+
+[sub_resource type="Resource" id="Resource_ls66g"]
+script = ExtResource("1_f42rf")
+op = 4
+label = "gets(session)"
+target = "heap"
+arg_name = "session"
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[resource]
+script = ExtResource("4_fnmr0")
+conveyor_data = SubResource("conv_data")
+heap_data = SubResource("heap_data")
+initial_queue = Array[ExtResource("1_f42rf")]([SubResource("Resource_1wmaj"), SubResource("q_alloc_stack"), SubResource("Resource_ls66g")])
+target_heap = Dictionary[String, String]({
+"session": "ADMIN"
+})
+payload_palette = Array[String](["A", "D", "M", "I", "N", "U", "S"])
+attack_goal = 2
+win_message = "Got it! session was freed, but the program kept a pointer to it, so your bytes landed in a block it no longer owns. Here nothing else claimed that block yet; in a real heap the allocator hands freed memory out again, so your \"ADMIN\" could land inside someone else's data, like a permissions field. That's use-after-free exploitation. Now switch sides: can you fix the program so this payload fails?"
+title = "Red Team: Dangling"
+payload_editor = 3
+tutorial_text = "RED TEAM: the program freed `session`, but it still writes into it, and you control the input.
+Drag bytes from the palette into the DATA QUEUE. Click a byte to remove it.
+Make the freed block read ADMIN."
+takeaway = ""

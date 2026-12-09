@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://ddnosmeni6eb4"]
+
+[ext_resource type="Script" uid="uid://q2axwf38ygp5" path="res://Scripts/LevelUI.gd" id="1_lvl_ui_scr"]
+[ext_resource type="PackedScene" uid="uid://2m0g4sgf6gqw" path="res://Scenes/UI/ResultPopup.tscn" id="2_0e1n6"]
+
+[node name="LevelUI" type="CanvasLayer" unique_id=1792562259]
+script = ExtResource("1_lvl_ui_scr")
+
+[node name="Panel" type="Panel" parent="." unique_id=1069953760]
+anchors_preset = -1
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 270.0
+offset_bottom = 70.0
+
+[node name="RunButton" type="Button" parent="Panel" unique_id=576884534]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 80.0
+offset_bottom = 40.0
+text = "Run"
+
+[node name="StepButton" type="Button" parent="Panel" unique_id=254023163]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 10.0
+offset_right = 160.0
+offset_bottom = 40.0
+text = "Step"
+
+[node name="ResetButton" type="Button" parent="Panel" unique_id=265307484]
+layout_mode = 0
+offset_left = 170.0
+offset_top = 10.0
+offset_right = 240.0
+offset_bottom = 40.0
+text = "Reset"
+
+[node name="TutorialRoot" type="MarginContainer" parent="." unique_id=337479850]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 8
+
+[node name="TutorialPanel" type="PanelContainer" parent="TutorialRoot" unique_id=917992888]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="TutorialMargin" type="MarginContainer" parent="TutorialRoot/TutorialPanel" unique_id=260903428]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="TutorialLabel" type="Label" parent="TutorialRoot/TutorialPanel/TutorialMargin" unique_id=1822553689]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_vertical = 1
+autowrap_mode = 3
+
+[node name="ResultPopup" parent="." unique_id=921736624 instance=ExtResource("2_0e1n6")]
+unique_name_in_owner = true

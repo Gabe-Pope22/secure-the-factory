@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://bb2mgl753ug8y"]
+
+[ext_resource type="Script" uid="uid://cw3k5famlpkae" path="res://Resources/InstructionData.gd" id="1_eqh6d"]
+[ext_resource type="Script" uid="uid://c5lpm6e6kmm5" path="res://Resources/ConveyorData.gd" id="2_ycxk1"]
+[ext_resource type="Script" uid="uid://dnjqqxg432kq" path="res://Resources/HeapData.gd" id="3_d0upg"]
+[ext_resource type="Script" uid="uid://da8wsyfek0odv" path="res://Resources/LevelData.gd" id="4_ddw14"]
+
+[sub_resource type="Resource" id="Resource_eqh6d"]
+script = ExtResource("1_eqh6d")
+op = 2
+label = "strcpy(input, data)"
+arg_name = "input"
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="Resource_ycxk1"]
+script = ExtResource("1_eqh6d")
+op = 8
+label = "return()"
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="Resource_d0upg"]
+script = ExtResource("1_eqh6d")
+op = 0
+label = "ALLOC input[4]"
+arg_name = "input"
+arg_size = 4
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="conv_data"]
+script = ExtResource("2_ycxk1")
+stack_size = 8
+
+[sub_resource type="Resource" id="heap_data"]
+script = ExtResource("3_d0upg")
+
+[resource]
+script = ExtResource("4_ddw14")
+conveyor_data = SubResource("conv_data")
+heap_data = SubResource("heap_data")
+bank_templates = Array[ExtResource("1_eqh6d")]([SubResource("Resource_eqh6d"), SubResource("Resource_ycxk1"), SubResource("Resource_d0upg")])
+input_data = Array[String](["C", "O", "D", "E"])
+target_stack = Array[String](["C", "O", "D", "E", "RET_ADDR"])
+win_message = "Program rebuilt! ALLOC set aside space for input and saved RET_ADDR right after it, and return() used RET_ADDR to find its way back. Real C functions work the same way: each call gets a \"stack frame\" with its local variables right next to its return address. Notice how close that return address sits to the data..."
+title = "Build It"
+tutorial_text = "Oh no, the program got wiped! Rebuild it from the cards in the bank.
+When it runs, CODE should land on the belt with RET_ADDR right after it.
+The queue is empty, so drop your first card right onto the INSTRUCTION QUEUE header."
+takeaway = ""

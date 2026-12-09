@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://h3e3m2vi6b14"]
+
+[ext_resource type="Script" uid="uid://cw3k5famlpkae" path="res://Resources/InstructionData.gd" id="1_l3s7l"]
+[ext_resource type="Script" uid="uid://c5lpm6e6kmm5" path="res://Resources/ConveyorData.gd" id="2_4w5du"]
+[ext_resource type="Script" uid="uid://dnjqqxg432kq" path="res://Resources/HeapData.gd" id="3_0fny0"]
+[ext_resource type="Script" uid="uid://da8wsyfek0odv" path="res://Resources/LevelData.gd" id="4_kbg6j"]
+
+[sub_resource type="Resource" id="conv_data"]
+script = ExtResource("2_4w5du")
+stack_size = 8
+
+[sub_resource type="Resource" id="heap_data"]
+script = ExtResource("3_0fny0")
+
+[sub_resource type="Resource" id="Resource_1wmaj"]
+script = ExtResource("1_l3s7l")
+op = 0
+label = "ALLOC input[4]"
+arg_name = "input"
+arg_size = 4
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="q_alloc_stack"]
+script = ExtResource("1_l3s7l")
+op = 2
+label = "strcpy(input, data)"
+arg_name = "input"
+
+[sub_resource type="Resource" id="Resource_ls66g"]
+script = ExtResource("1_l3s7l")
+op = 8
+label = "return()"
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[resource]
+script = ExtResource("4_kbg6j")
+conveyor_data = SubResource("conv_data")
+heap_data = SubResource("heap_data")
+initial_queue = Array[ExtResource("1_l3s7l")]([SubResource("Resource_1wmaj"), SubResource("q_alloc_stack"), SubResource("Resource_ls66g")])
+input_data = Array[String](["A", "A", "A", "A"])
+payload_palette = Array[String](["A", "main()", "evil()"])
+attack_goal = 1
+hijack_target = "evil()"
+win_message = "Hijacked! Four A's filled the box, and evil() landed exactly on RET_ADDR, so return() jumped straight to the attacker's code. That's called stack smashing: in 1988 the Morris worm spread across the internet partly through this kind of overflow. Now switch sides: can you patch the program so this payload fails?"
+title = "Red Team: Aim It"
+payload_editor = 3
+tutorial_text = "RED TEAM: this time you're the attacker. The program is locked, but you control the input.
+Drag bytes from the palette into the DATA QUEUE. Click a byte to remove it.
+Make the program return to evil() instead of where it should go."
+takeaway = ""

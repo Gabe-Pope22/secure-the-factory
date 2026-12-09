@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://dgnerafradl1f"]
+
+[ext_resource type="Script" uid="uid://cw3k5famlpkae" path="res://Resources/InstructionData.gd" id="1_7w2d4"]
+[ext_resource type="Script" uid="uid://c5lpm6e6kmm5" path="res://Resources/ConveyorData.gd" id="2_i6fro"]
+[ext_resource type="Script" uid="uid://dnjqqxg432kq" path="res://Resources/HeapData.gd" id="3_dlav3"]
+[ext_resource type="Script" uid="uid://da8wsyfek0odv" path="res://Resources/LevelData.gd" id="4_corsh"]
+
+[sub_resource type="Resource" id="b_strcpy"]
+script = ExtResource("1_7w2d4")
+op = 2
+label = "strcpy(input, data)"
+arg_name = "input"
+
+[sub_resource type="Resource" id="conv_data"]
+script = ExtResource("2_i6fro")
+stack_size = 8
+
+[sub_resource type="Resource" id="heap_data"]
+script = ExtResource("3_dlav3")
+
+[sub_resource type="Resource" id="q_alloc_stack"]
+script = ExtResource("1_7w2d4")
+op = 0
+label = "ALLOC input[4]"
+arg_name = "input"
+arg_size = 4
+
+[sub_resource type="Resource" id="Resource_703a5"]
+script = ExtResource("1_7w2d4")
+op = 8
+label = "return()"
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[resource]
+script = ExtResource("4_corsh")
+conveyor_data = SubResource("conv_data")
+heap_data = SubResource("heap_data")
+initial_queue = Array[ExtResource("1_7w2d4")]([SubResource("q_alloc_stack"), SubResource("Resource_703a5")])
+bank_templates = Array[ExtResource("1_7w2d4")]([SubResource("b_strcpy")])
+input_data = Array[String](["C", "O", "D", "E"])
+target_stack = Array[String](["C", "O", "D", "E", "RET_ADDR"])
+win_message = "Program ran clean! CODE fit inside input[4] and RET_ADDR was untouched. But what if there was more data?"
+title = "Controls"
+tutorial_text = "The PROGRAM (left) runs top to bottom, but it's missing a step.
+Drag strcpy(input, data) from the BANK (right) between the two cards. It copies the DATA QUEUE (bottom left) onto the STACK (the belt).
+Run is locked. Press STEP to move the robot one action at a time and watch what it does.
+Goal: get C, O, D, E into input[4] and leave RET_ADDR alone. Stuck? RESET starts over."
+lock_run = true
+takeaway = ""

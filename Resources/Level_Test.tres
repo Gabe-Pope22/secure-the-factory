@@ -1,0 +1,93 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://dua0t0vnfvcmk"]
+
+[ext_resource type="Script" uid="uid://c5lpm6e6kmm5" path="res://Resources/ConveyorData.gd" id="1_conv"]
+[ext_resource type="Script" uid="uid://dnjqqxg432kq" path="res://Resources/HeapData.gd" id="2_heap"]
+[ext_resource type="Script" uid="uid://cw3k5famlpkae" path="res://Resources/InstructionData.gd" id="3_instr"]
+[ext_resource type="Script" uid="uid://da8wsyfek0odv" path="res://Resources/LevelData.gd" id="4_level"]
+
+[sub_resource type="Resource" id="b_alloc_stack"]
+script = ExtResource("3_instr")
+op = 0
+label = "ALLOC input[4] (stack)"
+arg_name = "input"
+arg_size = 4
+
+[sub_resource type="Resource" id="b_alloc_heap"]
+script = ExtResource("3_instr")
+op = 0
+label = "buf = malloc(8)"
+target = "heap"
+arg_name = "buf"
+arg_size = 8
+
+[sub_resource type="Resource" id="b_strcpy"]
+script = ExtResource("3_instr")
+op = 2
+label = "strcpy(input, data)"
+arg_name = "input"
+
+[sub_resource type="Resource" id="b_strncpy"]
+script = ExtResource("3_instr")
+op = 3
+label = "strncpy(input, data, 4)"
+arg_name = "input"
+arg_size = 4
+
+[sub_resource type="Resource" id="b_gets"]
+script = ExtResource("3_instr")
+op = 4
+label = "gets(buf)"
+target = "heap"
+arg_name = "buf"
+
+[sub_resource type="Resource" id="b_fgets"]
+script = ExtResource("3_instr")
+op = 5
+label = "fgets(buf, 4, stdin)"
+target = "heap"
+arg_name = "buf"
+arg_size = 4
+
+[sub_resource type="Resource" id="b_write"]
+script = ExtResource("3_instr")
+op = 1
+label = "*buf = \"Hi!!\""
+target = "heap"
+arg_name = "buf"
+arg_values = Array[String](["H", "i", "!", "!"])
+
+[sub_resource type="Resource" id="b_free"]
+script = ExtResource("3_instr")
+op = 7
+label = "free(buf)"
+target = "heap"
+arg_name = "buf"
+
+[sub_resource type="Resource" id="conv_data"]
+script = ExtResource("1_conv")
+stack_size = 8
+
+[sub_resource type="Resource" id="heap_data"]
+script = ExtResource("2_heap")
+
+[sub_resource type="Resource" id="q_alloc_stack"]
+script = ExtResource("3_instr")
+op = 0
+label = "ALLOC input[4] (stack)"
+arg_name = "input"
+arg_size = 4
+
+[sub_resource type="Resource" id="q_strcpy"]
+script = ExtResource("3_instr")
+op = 2
+label = "strcpy(input, data)"
+arg_name = "input"
+
+[resource]
+script = ExtResource("4_level")
+conveyor_data = SubResource("conv_data")
+heap_data = SubResource("heap_data")
+initial_queue = Array[ExtResource("3_instr")]([SubResource("q_alloc_stack"), SubResource("q_strcpy")])
+bank_templates = Array[ExtResource("3_instr")]([SubResource("b_alloc_stack"), SubResource("b_alloc_heap"), SubResource("b_strcpy"), SubResource("b_strncpy"), SubResource("b_gets"), SubResource("b_fgets"), SubResource("b_write"), SubResource("b_free")])
+input_data = Array[String](["A", "B", "C", "D", "E"])
+target_stack = Array[String](["A", "B", "C", "D", "RET_ADDR"])

@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://6rwtgipo06a7"]
+
+[ext_resource type="Script" uid="uid://cw3k5famlpkae" path="res://Resources/InstructionData.gd" id="1_n1uag"]
+[ext_resource type="Script" uid="uid://c5lpm6e6kmm5" path="res://Resources/ConveyorData.gd" id="2_j1ony"]
+[ext_resource type="Script" uid="uid://dnjqqxg432kq" path="res://Resources/HeapData.gd" id="3_2la7i"]
+[ext_resource type="Script" uid="uid://da8wsyfek0odv" path="res://Resources/LevelData.gd" id="4_1ogy3"]
+
+[sub_resource type="Resource" id="conv_data"]
+script = ExtResource("2_j1ony")
+stack_size = 8
+
+[sub_resource type="Resource" id="heap_data"]
+script = ExtResource("3_2la7i")
+
+[sub_resource type="Resource" id="Resource_1wmaj"]
+script = ExtResource("1_n1uag")
+op = 0
+label = "ALLOC input[4]"
+arg_name = "input"
+arg_size = 4
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="q_alloc_stack"]
+script = ExtResource("1_n1uag")
+op = 2
+label = "strcpy(input, data)"
+arg_name = "input"
+
+[sub_resource type="Resource" id="Resource_703a5"]
+script = ExtResource("1_n1uag")
+op = 1
+label = "buf = \"Hi\""
+target = "heap"
+arg_name = "buf"
+arg_values = Array[String](["H", "i"])
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="Resource_ls66g"]
+script = ExtResource("1_n1uag")
+op = 8
+label = "return()"
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[resource]
+script = ExtResource("4_1ogy3")
+conveyor_data = SubResource("conv_data")
+heap_data = SubResource("heap_data")
+initial_queue = Array[ExtResource("1_n1uag")]([SubResource("Resource_1wmaj"), SubResource("q_alloc_stack"), SubResource("Resource_703a5"), SubResource("Resource_ls66g")])
+input_data = Array[String](["C", "O", "D", "E"])
+target_stack = Array[String](["C", "O", "D", "E", "RET_ADDR"])
+win_message = "Clean run! That extra line wrote through buf, a pointer that was never given any memory. Real programs crash the same way: a \"segmentation fault\" is the operating system stopping a program that touches memory it doesn't own."
+title = "Clean Up"
+tutorial_text = "Same program as before, but someone added a line, and now it crashes.
+Watch the run to find the line that doesn't belong, then drag it off the program to delete it.
+RUN is now unlocked: it plays the whole program for you. STEP still works if you want to go slowly."
+takeaway = ""

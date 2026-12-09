@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://dxat81kkokf28"]
+
+[ext_resource type="Script" uid="uid://cw3k5famlpkae" path="res://Resources/InstructionData.gd" id="1_3kvo4"]
+[ext_resource type="Script" uid="uid://c5lpm6e6kmm5" path="res://Resources/ConveyorData.gd" id="2_5eajh"]
+[ext_resource type="Script" uid="uid://dnjqqxg432kq" path="res://Resources/HeapData.gd" id="3_abbwo"]
+[ext_resource type="Script" uid="uid://da8wsyfek0odv" path="res://Resources/LevelData.gd" id="4_rxco3"]
+
+[sub_resource type="Resource" id="conv_data"]
+script = ExtResource("2_5eajh")
+stack_size = 8
+max_width = 830.0
+
+[sub_resource type="Resource" id="heap_data"]
+script = ExtResource("3_abbwo")
+
+[sub_resource type="Resource" id="q_alloc_stack"]
+script = ExtResource("1_3kvo4")
+op = 0
+label = "ALLOC input[4] (stack)"
+arg_name = "input"
+arg_size = 4
+
+[sub_resource type="Resource" id="q_strcpy"]
+script = ExtResource("1_3kvo4")
+op = 2
+label = "strcpy(input, data)"
+arg_name = "input"
+
+[sub_resource type="Resource" id="Resource_3kvo4"]
+script = ExtResource("1_3kvo4")
+op = 8
+label = "return()"
+arg_name = "input"
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[resource]
+script = ExtResource("4_rxco3")
+conveyor_data = SubResource("conv_data")
+heap_data = SubResource("heap_data")
+initial_queue = Array[ExtResource("1_3kvo4")]([SubResource("q_alloc_stack"), SubResource("q_strcpy"), SubResource("Resource_3kvo4")])
+input_data = Array[String](["A", "A", "A", "A", "evil()"])
+target_stack = Array[String](["A", "B", "C", "D", "RET_ADDR"])
+attack_goal = 1
+hijack_target = "evil()"
+win_message = "Return address hijacked! Control flow redirected to evil()."
+payload_editor = 1
+payload_target_slot = 4
+payload_candidates = Array[String](["main()", "printf()", "evil()"])

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="LevelSequence" format=3 uid="uid://bvfl2erququu2"]
+
+[ext_resource type="Script" uid="uid://c4d2sl5n23rx1" path="res://Resources/Level_Management/ChapterData.gd" id="1_o71l3"]
+[ext_resource type="Script" uid="uid://x187b88r4cys" path="res://Resources/Level_Management/LevelSequence.gd" id="2_my8l4"]
+[ext_resource type="Script" uid="uid://da8wsyfek0odv" path="res://Resources/LevelData.gd" id="2_x8uhh"]
+[ext_resource type="Resource" uid="uid://dgnerafradl1f" path="res://Resources/Tutorial_set/Tutorial01_Controls.tres" id="3_863w8"]
+[ext_resource type="Resource" uid="uid://bk3t4kbfb05a1" path="res://Resources/Tutorial_set/Tutorial02_Clean.tres" id="4_io0ot"]
+[ext_resource type="Resource" uid="uid://bb2mgl753ug8y" path="res://Resources/Tutorial_set/Tutorial03_BuildIt.tres" id="5_p6nvp"]
+[ext_resource type="Resource" uid="uid://b4bwx48u030u4" path="res://Resources/Chapter_1/Chapter1-1_TooLong.tres" id="6_s0dip"]
+[ext_resource type="Resource" uid="uid://cbww525e6n6ex" path="res://Resources/Chapter_1/Chapter1-2_ItGrew.tres" id="7_adv1u"]
+[ext_resource type="Resource" uid="uid://clais5825f4p7" path="res://Resources/Chapter_1/Chapter1-3_OffByOne.tres" id="8_l2h2j"]
+[ext_resource type="Resource" uid="uid://h3e3m2vi6b14" path="res://Resources/Chapter_1/Chapter1-4_AimIt.tres" id="9_wyjru"]
+[ext_resource type="Resource" uid="uid://d3nidto1etdkv" path="res://Resources/Chapter_1/Chapter1-5_PatchIt.tres" id="10_s7qvc"]
+[ext_resource type="Resource" uid="uid://cexd7tlmj1q75" path="res://Resources/Chapter_2/Chapter2-1_OrderMatters.tres" id="11_863w8"]
+[ext_resource type="Resource" uid="uid://cq0lbhohd4na3" path="res://Resources/Chapter_2/Chapter2-2_HeapOverflow.tres" id="12_io0ot"]
+[ext_resource type="Resource" uid="uid://rpc4afd8v7c7" path="res://Resources/Chapter_2/Chapter2-3_TooSoon.tres" id="13_p6nvp"]
+[ext_resource type="Resource" uid="uid://cicelbt8dn8tw" path="res://Resources/Chapter_2/Chapter2-4_Dangling.tres" id="14_s0dip"]
+[ext_resource type="Resource" uid="uid://sufw5yqtrrkv" path="res://Resources/Chapter_2/Chapter2-5_HeapCapstone.tres" id="15_adv1u"]
+
+[sub_resource type="Resource" id="Resource_pubhl"]
+script = ExtResource("1_o71l3")
+title = "Tutorial"
+levels = Array[ExtResource("2_x8uhh")]([ExtResource("3_863w8"), ExtResource("4_io0ot"), ExtResource("5_p6nvp")])
+metadata/_custom_type_script = "uid://c4d2sl5n23rx1"
+
+[sub_resource type="Resource" id="Resource_h4620"]
+script = ExtResource("1_o71l3")
+title = "Chapter 1"
+levels = Array[ExtResource("2_x8uhh")]([ExtResource("6_s0dip"), ExtResource("7_adv1u"), ExtResource("8_l2h2j"), ExtResource("9_wyjru"), ExtResource("10_s7qvc")])
+metadata/_custom_type_script = "uid://c4d2sl5n23rx1"
+
+[sub_resource type="Resource" id="Resource_io0ot"]
+script = ExtResource("1_o71l3")
+title = "Chapter 2"
+levels = Array[ExtResource("2_x8uhh")]([ExtResource("11_863w8"), ExtResource("12_io0ot"), ExtResource("13_p6nvp"), ExtResource("14_s0dip"), ExtResource("15_adv1u")])
+metadata/_custom_type_script = "uid://c4d2sl5n23rx1"
+
+[resource]
+script = ExtResource("2_my8l4")
+chapters = Array[ExtResource("1_o71l3")]([SubResource("Resource_pubhl"), SubResource("Resource_h4620"), SubResource("Resource_io0ot")])
+metadata/_custom_type_script = "uid://x187b88r4cys"

@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://b4bwx48u030u4"]
+
+[ext_resource type="Script" uid="uid://cw3k5famlpkae" path="res://Resources/InstructionData.gd" id="1_q58if"]
+[ext_resource type="Script" uid="uid://c5lpm6e6kmm5" path="res://Resources/ConveyorData.gd" id="2_u5gcj"]
+[ext_resource type="Script" uid="uid://dnjqqxg432kq" path="res://Resources/HeapData.gd" id="3_n3wbf"]
+[ext_resource type="Script" uid="uid://da8wsyfek0odv" path="res://Resources/LevelData.gd" id="4_pxdky"]
+
+[sub_resource type="Resource" id="Resource_4nmey"]
+script = ExtResource("1_q58if")
+op = 0
+label = "ALLOC input[6]"
+arg_name = "input"
+arg_size = 6
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="conv_data"]
+script = ExtResource("2_u5gcj")
+stack_size = 8
+
+[sub_resource type="Resource" id="heap_data"]
+script = ExtResource("3_n3wbf")
+
+[sub_resource type="Resource" id="Resource_1wmaj"]
+script = ExtResource("1_q58if")
+op = 0
+label = "ALLOC input[4]"
+arg_name = "input"
+arg_size = 4
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="q_alloc_stack"]
+script = ExtResource("1_q58if")
+op = 2
+label = "strcpy(input, data)"
+arg_name = "input"
+
+[sub_resource type="Resource" id="Resource_ls66g"]
+script = ExtResource("1_q58if")
+op = 8
+label = "return()"
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[resource]
+script = ExtResource("4_pxdky")
+conveyor_data = SubResource("conv_data")
+heap_data = SubResource("heap_data")
+initial_queue = Array[ExtResource("1_q58if")]([SubResource("Resource_1wmaj"), SubResource("q_alloc_stack"), SubResource("Resource_ls66g")])
+bank_templates = Array[ExtResource("1_q58if")]([SubResource("Resource_4nmey")])
+input_data = Array[String](["C", "O", "D", "E", "R", "S"])
+target_stack = Array[String](["C", "O", "D", "E", "R", "S", "RET_ADDR"])
+win_message = "It fits! input[6] holds all 6 letters, and RET_ADDR is safe. Before, the extra letters spilled out of the box and overwrote RET_ADDR: a buffer overflow, one of the oldest bugs in C. But you only made the box bigger. What happens when the input grows?"
+title = "Too Long"
+tutorial_text = "Same program as before, but the input got longer: CODERS.
+Run it and watch where the extra letters land.
+Then fix the program with the card in the bank."
+takeaway = "TEMP"

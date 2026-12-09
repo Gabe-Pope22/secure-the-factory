@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://cbww525e6n6ex"]
+
+[ext_resource type="Script" uid="uid://cw3k5famlpkae" path="res://Resources/InstructionData.gd" id="1_hrwoa"]
+[ext_resource type="Script" uid="uid://c5lpm6e6kmm5" path="res://Resources/ConveyorData.gd" id="2_3gx83"]
+[ext_resource type="Script" uid="uid://dnjqqxg432kq" path="res://Resources/HeapData.gd" id="3_fv3j7"]
+[ext_resource type="Script" uid="uid://da8wsyfek0odv" path="res://Resources/LevelData.gd" id="4_vwtgi"]
+
+[sub_resource type="Resource" id="Resource_4nmey"]
+script = ExtResource("1_hrwoa")
+op = 0
+label = "ALLOC input[8]"
+arg_name = "input"
+arg_size = 8
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="Resource_hrwoa"]
+script = ExtResource("1_hrwoa")
+op = 3
+label = "strncpy(input, data, 6)"
+arg_name = "input"
+arg_size = 6
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="conv_data"]
+script = ExtResource("2_3gx83")
+stack_size = 8
+
+[sub_resource type="Resource" id="heap_data"]
+script = ExtResource("3_fv3j7")
+
+[sub_resource type="Resource" id="Resource_1wmaj"]
+script = ExtResource("1_hrwoa")
+op = 0
+label = "ALLOC input[6]"
+arg_name = "input"
+arg_size = 6
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="q_alloc_stack"]
+script = ExtResource("1_hrwoa")
+op = 2
+label = "strcpy(input, data)"
+arg_name = "input"
+
+[sub_resource type="Resource" id="Resource_ls66g"]
+script = ExtResource("1_hrwoa")
+op = 8
+label = "return()"
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[resource]
+script = ExtResource("4_vwtgi")
+conveyor_data = SubResource("conv_data")
+heap_data = SubResource("heap_data")
+initial_queue = Array[ExtResource("1_hrwoa")]([SubResource("Resource_1wmaj"), SubResource("q_alloc_stack"), SubResource("Resource_ls66g")])
+bank_templates = Array[ExtResource("1_hrwoa")]([SubResource("Resource_4nmey"), SubResource("Resource_hrwoa")])
+input_data = Array[String](["C", "O", "D", "E", "R", "S", "!", "!"])
+target_stack = Array[String](["C", "O", "D", "E", "R", "S", "RET_ADDR"])
+win_message = "Safe! strncpy copies at most 6 characters, so the extra \"!!\" never leaves the queue and RET_ADDR stays intact. That's bounds checking: limit the copy to the size of the buffer instead of hoping the input fits. Real C code replaces strcpy with bounded copies like strncpy for exactly this reason."
+title = "It Grew"
+tutorial_text = "The input grew again: CODERS!! is 8 characters, and the box only holds 6.
+Run it and see what happens to RET_ADDR this time.
+Then fix it with a card from the bank. There may be more than one way to try."
+takeaway = ""

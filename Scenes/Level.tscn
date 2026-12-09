@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://d4qe1w1xcr18"]
+
+[ext_resource type="Script" uid="uid://b403xl14m5wlr" path="res://Scenes/level_manager.gd" id="1_v66nr"]
+[ext_resource type="PackedScene" uid="uid://ddnosmeni6eb4" path="res://Scenes/LevelUI.tscn" id="2_pr3kq"]
+[ext_resource type="PackedScene" uid="uid://fbci0guk35yb" path="res://Scenes/MemoryController.tscn" id="3_4fas5"]
+[ext_resource type="Resource" uid="uid://b4bwx48u030u4" path="res://Resources/Chapter_1/Chapter1-1_TooLong.tres" id="4_s001q"]
+[ext_resource type="PackedScene" uid="uid://bw8q6ng5154q2" path="res://Scenes/ConveyorBeltNodes/ConveyorBelt.tscn" id="5_vjwhr"]
+[ext_resource type="PackedScene" uid="uid://c0uucfwdola72" path="res://Scenes/HeapNodes/Heap.tscn" id="6_oogn7"]
+[ext_resource type="PackedScene" uid="uid://chdgp5ox2fc61" path="res://Scenes/instruction_queue.tscn" id="7_3cplh"]
+[ext_resource type="PackedScene" uid="uid://cqr6f02tubyob" path="res://Scenes/data_queue.tscn" id="8_65y4i"]
+[ext_resource type="PackedScene" uid="uid://c3hobk4ajip3a" path="res://Scenes/PointerManifest/PointerManifest.tscn" id="9_l0g7n"]
+[ext_resource type="PackedScene" path="res://Scenes/RobotWorker.tscn" id="10_0lre5"]
+[ext_resource type="PackedScene" path="res://Scenes/InstructionBank/InstructionBank.tscn" id="11_gggwg"]
+[ext_resource type="PackedScene" uid="uid://ds6vuq77lg78p" path="res://Scenes/ByteStore.tscn" id="12_1pbnv"]
+
+[node name="Level" type="Node2D" unique_id=1939892558]
+script = ExtResource("1_v66nr")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1999635406]
+offset_right = 1161.0
+offset_bottom = 672.0
+color = Color(0.41215247, 0.41215247, 0.41215247, 1)
+
+[node name="LevelUI" parent="." unique_id=1817569679 instance=ExtResource("2_pr3kq")]
+
+[node name="MemoryController" parent="." unique_id=1693534601 instance=ExtResource("3_4fas5")]
+position = Vector2(298, 202)
+heap_offset = Vector2(192, 178)
+current_level_data = ExtResource("4_s001q")
+conveyor_scene = ExtResource("5_vjwhr")
+heap_scene = ExtResource("6_oogn7")
+
+[node name="InstructionQueue" parent="." unique_id=2073764250 instance=ExtResource("7_3cplh")]
+position = Vector2(28, 120)
+
+[node name="DataQueue" parent="." unique_id=754944483 instance=ExtResource("8_65y4i")]
+position = Vector2(24, 400)
+
+[node name="PointerManifest" parent="." unique_id=1162702827 instance=ExtResource("9_l0g7n")]
+position = Vector2(316, 18)
+
+[node name="RobotWorker" parent="." unique_id=41237653 instance=ExtResource("10_0lre5")]
+position = Vector2(250, 370)
+
+[node name="InstructionBank" parent="." unique_id=296577034 instance=ExtResource("11_gggwg")]
+position = Vector2(920, 193)
+queue_path = NodePath("../InstructionQueue")
+
+[node name="ByteStore" parent="." unique_id=170846104 instance=ExtResource("12_1pbnv")]
+position = Vector2(920, 193)
+tokens = Array[String](["Test", "test2"])
+queue_path = NodePath("../DataQueue")

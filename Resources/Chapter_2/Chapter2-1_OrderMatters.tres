@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://cexd7tlmj1q75"]
+
+[ext_resource type="Script" uid="uid://cw3k5famlpkae" path="res://Resources/InstructionData.gd" id="1_dbba5"]
+[ext_resource type="Script" uid="uid://c5lpm6e6kmm5" path="res://Resources/ConveyorData.gd" id="2_rcbo7"]
+[ext_resource type="Script" uid="uid://dnjqqxg432kq" path="res://Resources/HeapData.gd" id="3_hjo41"]
+[ext_resource type="Script" uid="uid://da8wsyfek0odv" path="res://Resources/LevelData.gd" id="4_j3rbo"]
+
+[sub_resource type="Resource" id="conv_data"]
+script = ExtResource("2_rcbo7")
+stack_size = 8
+
+[sub_resource type="Resource" id="heap_data"]
+script = ExtResource("3_hjo41")
+
+[sub_resource type="Resource" id="Resource_lmvji"]
+script = ExtResource("1_dbba5")
+op = 1
+label = "buf = \"Hi!!\""
+target = "heap"
+arg_name = "buf"
+arg_values = Array[String](["H", "i", "!", "!"])
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="Resource_32w47"]
+script = ExtResource("1_dbba5")
+op = 0
+label = "buf = malloc(4)"
+target = "heap"
+arg_name = "buf"
+arg_size = 4
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[resource]
+script = ExtResource("4_j3rbo")
+conveyor_data = SubResource("conv_data")
+heap_data = SubResource("heap_data")
+initial_queue = Array[ExtResource("1_dbba5")]([SubResource("Resource_lmvji"), SubResource("Resource_32w47")])
+target_heap = Dictionary[String, String]({
+"buf": "Hi!!"
+})
+win_message = "Allocate first, then use it. Writing through buf before malloc gave it a block was a crash (a SEG FAULT): the pointer pointed at nothing. Now you've seen the heap. But memory you ask for has to be given back too... what happens if you do that too soon?"
+title = "Order Matters"
+tutorial_text = "This memory isn't on the belt: it lives in the heap.
+malloc asks for a block and gives you a pointer to it.
+Run it and see what happens, then fix the order."
+takeaway = "TEMP"

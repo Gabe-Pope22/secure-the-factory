@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://d3nidto1etdkv"]
+
+[ext_resource type="Script" uid="uid://cw3k5famlpkae" path="res://Resources/InstructionData.gd" id="1_ro3rf"]
+[ext_resource type="Script" uid="uid://c5lpm6e6kmm5" path="res://Resources/ConveyorData.gd" id="2_88dh6"]
+[ext_resource type="Script" uid="uid://dnjqqxg432kq" path="res://Resources/HeapData.gd" id="3_p3hat"]
+[ext_resource type="Script" uid="uid://da8wsyfek0odv" path="res://Resources/LevelData.gd" id="4_86fxj"]
+
+[sub_resource type="Resource" id="Resource_rw8yh"]
+script = ExtResource("1_ro3rf")
+op = 3
+label = "strncpy(input, data, 5)"
+arg_name = "input"
+arg_size = 5
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="Resource_hrwoa"]
+script = ExtResource("1_ro3rf")
+op = 3
+label = "strncpy(input, data, 4)"
+arg_name = "input"
+arg_size = 4
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="Resource_4nmey"]
+script = ExtResource("1_ro3rf")
+op = 0
+label = "ALLOC input[4]"
+arg_name = "input"
+arg_size = 4
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[sub_resource type="Resource" id="conv_data"]
+script = ExtResource("2_88dh6")
+stack_size = 8
+
+[sub_resource type="Resource" id="heap_data"]
+script = ExtResource("3_p3hat")
+
+[sub_resource type="Resource" id="q_alloc_stack"]
+script = ExtResource("1_ro3rf")
+op = 2
+label = "strcpy(input, data)"
+arg_name = "input"
+
+[sub_resource type="Resource" id="Resource_ls66g"]
+script = ExtResource("1_ro3rf")
+op = 8
+label = "return()"
+metadata/_custom_type_script = "uid://cw3k5famlpkae"
+
+[resource]
+script = ExtResource("4_86fxj")
+conveyor_data = SubResource("conv_data")
+heap_data = SubResource("heap_data")
+initial_queue = Array[ExtResource("1_ro3rf")]([SubResource("q_alloc_stack"), SubResource("Resource_ls66g")])
+bank_templates = Array[ExtResource("1_ro3rf")]([SubResource("Resource_rw8yh"), SubResource("Resource_hrwoa"), SubResource("Resource_4nmey")])
+input_data = Array[String](["A", "A", "A", "A", "evil()"])
+target_stack = Array[String](["A", "A", "A", "A", "RET_ADDR"])
+win_message = "Attack stopped! strncpy copied only 4 bytes, so evil() never left the queue and RET_ADDR stayed safe. You didn't block evil() itself: the bounded copy stops any payload, whatever it says. That's the difference between patching a bug and blocking one attack. Chapter 1 complete!"
+title = "Patch Your Exploit"
+tutorial_text = "Back on defense. The input is your own payload from the last level: A,A,A,A,evil().
+This program has two problems: something is missing, and something is wrong.
+Fix both with cards from the bank so the attack fails."
+takeaway = ""
